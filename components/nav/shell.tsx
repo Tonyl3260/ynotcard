@@ -4,10 +4,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Footer } from '@/components/sections/footer'
 import { TOTAL_ORDERS, TOTAL_REVENUE, UNIQUE_STATES } from '@/lib/data'
+import { YNOTLIST_URL } from '@/lib/links'
 
 // ── Nav config ────────────────────────────────────────────────────────────────
 
@@ -94,6 +95,17 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
           </Link>
         )
       })}
+      {/* Hidden below lg, where the bar has no room for a seventh link */}
+      <a
+        href={YNOTLIST_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Market watch, collection tracking and wishlist"
+        className="hidden lg:inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-[0.88rem] font-medium text-slate-400 hover:text-slate-200 hover:bg-white/[0.05] transition-all duration-150 [text-decoration:none]"
+      >
+        Ynotlist
+        <ArrowUpRight size={13} aria-hidden />
+      </a>
     </>
   )
 }
@@ -104,7 +116,7 @@ function KPIPill() {
   const revenueLabel = '$' + (TOTAL_REVENUE / 1000).toFixed(1) + 'k'
 
   return (
-    <span className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-500/[0.07] border border-primary-500/[0.18] text-[0.72rem] whitespace-nowrap select-none">
+    <span className="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-500/[0.07] border border-primary-500/[0.18] text-[0.72rem] whitespace-nowrap select-none">
       <span className="font-semibold text-slate-300">{TOTAL_ORDERS} orders</span>
       <span className="text-slate-500" aria-hidden>·</span>
       <span className="font-semibold text-slate-300">{revenueLabel}</span>
@@ -195,6 +207,16 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             </Link>
           )
         })}
+        <a
+          href={YNOTLIST_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onClose}
+          className="flex items-center gap-1.5 px-4 py-3 rounded-xl text-[1rem] font-medium text-slate-400 hover:bg-white/[0.05] hover:text-slate-200 transition-all duration-150 [text-decoration:none]"
+        >
+          Ynotlist
+          <ArrowUpRight size={15} aria-hidden />
+        </a>
       </nav>
 
       {/* Bottom: social icons */}
@@ -232,7 +254,7 @@ function TopNav() {
           {/* Right: KPI pill + icons + hamburger */}
           <div className="flex items-center justify-end gap-1.5">
             <KPIPill />
-            <span className="hidden lg:block w-px h-4 bg-white/[0.12] mx-1" aria-hidden />
+            <span className="hidden xl:block w-px h-4 bg-white/[0.12] mx-1" aria-hidden />
             <div className="hidden md:flex items-center gap-0.5">
               <IconBtn href="https://github.com/Tonyl3260" label="GitHub">
                 <GitHubIcon size={17} />

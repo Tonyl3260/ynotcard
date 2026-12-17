@@ -2,11 +2,13 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { StrawHatHero } from '@/components/StrawHatHero'
 import { TOTAL_ORDERS, TOTAL_REVENUE, UNIQUE_STATES } from '@/lib/data'
+import { YNOTLIST_URL } from '@/lib/links'
 
 const REVENUE_LABEL = '$' + Math.round(TOTAL_REVENUE).toLocaleString('en-US')
 
@@ -209,6 +211,27 @@ export function HeroSection() {
                 View Summary
               </Link>
             </motion.div>
+
+            {/* Companion app */}
+            <motion.a
+              variants={item}
+              href={YNOTLIST_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-4 max-w-[460px] px-4 py-3 rounded-xl border border-white/[0.08] bg-white/[0.02] hover:border-primary-500/30 hover:bg-primary-500/[0.06] transition-colors duration-150 [text-decoration:none]"
+            >
+              <span>
+                <span className="block text-[0.9rem] font-semibold text-slate-200">Ynotlist</span>
+                <span className="block text-[0.78rem] text-slate-400 mt-0.5">
+                  Market watch, collection tracking and wishlist
+                </span>
+              </span>
+              <ArrowUpRight
+                size={16}
+                className="shrink-0 text-slate-500 group-hover:text-primary-400 transition-colors"
+                aria-hidden
+              />
+            </motion.a>
 
             {/* Stats strip */}
             <motion.div
